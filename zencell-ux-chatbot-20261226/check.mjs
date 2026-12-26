@@ -1,0 +1,10 @@
+import pg from "pg";
+import { verifyPassword } from "better-auth/crypto";
+const db = new pg.Client({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
+await db.connect();
+const email = process.env.ADMIN_EMAIL.trim().toLowerCase();
+const r = await db.query('select a.password, u.role, u."userStatus" from "Users" u left join account a on a."userId" = u.id and a."providerId" = $2 where u.email = $1', [email, "credential"]);
+if (!r.rows.length) console.log("USER NAHI MILA");
+else if (!r.rows[0].password) console.log("PASSWORD SET NAHI HAI");
+else console.log("role:", r.rows[0].role, "| status:", r.rows[0].userStatus, "| PASSWORD MATCH:", await verifyPassword({ hash: r.rows[0].password, password: process.env.ADMIN_PASSWORD }));
+await db.end();

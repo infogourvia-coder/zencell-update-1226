@@ -1,0 +1,113 @@
+import type { HelpGuideContent } from "@/components/shared/HelpDrawer";
+
+/**
+ * Centralized plain-language Help Guides for every major ZenCell tab.
+ * Rendered inside `HelpDrawer` and mirrored in `docs/USER_GUIDE.md`.
+ */
+export const TAB_HELP_GUIDES: Record<string, HelpGuideContent> = {
+  enquiries: {
+    title: "Enquiries",
+    purpose: "Review incoming website, PCD, third-party manufacturing, and export enquiries in one place.",
+    whoUsesIt: "Sales executives, managers, and administrators.",
+    requiredInfo: ["Contact name", "Phone or email", "Enquiry type", "Product interest and quantity"],
+    howToCreate: ["Website enquiries appear automatically from /contact.", "Keep duplicates visible for review — never discard enquiries silently."],
+    howToEdit: ["Open an enquiry to update status, assign an owner, add follow-up dates, or create a task."],
+    statuses: [
+      { status: "NEW", meaning: "Fresh enquiry awaiting initial outreach." },
+      { status: "QUALIFIED", meaning: "Verified interest ready to convert to a Lead." },
+      { status: "CONVERTED", meaning: "Already converted (unique one-time link prevents duplicates)." },
+    ],
+    nextStep: "Convert a qualified enquiry to a Lead.",
+    receivingModule: "Leads & Sales Pipeline",
+  },
+  orders: {
+    title: "Sales Orders",
+    purpose: "Track confirmed customer orders from confirmation through manufacturing, QA release, dispatch, and delivery.",
+    whoUsesIt: "Sales, Production, RM/PM Store, QC, QA, and Dispatch teams.",
+    requiredInfo: ["Customer account", "Products and quantities", "Expected dispatch date"],
+    howToCreate: ["Convert an accepted Quotation (recommended) or create directly with New Order."],
+    howToEdit: ["Open the order to review batches, tasks, QC hold status, and dispatch history."],
+    statuses: [
+      { status: "CONFIRMED", meaning: "Ready for production planning." },
+      { status: "IN_PRODUCTION", meaning: "Manufacturing batch is active." },
+      { status: "QC_HOLD", meaning: "Blocked by QC/QA; dispatch is disabled." },
+      { status: "READY_FOR_DISPATCH", meaning: "Order and all linked batches are QA RELEASED." },
+      { status: "PARTIALLY_DISPATCHED", meaning: "Partial quantity shipped; balance remains open." },
+      { status: "DELIVERED", meaning: "Order dispatch completed." },
+    ],
+    nextStep: "Create a Production Plan linked to the confirmed order.",
+    receivingModule: "Production Planning & Orders",
+  },
+  tasks: {
+    title: "Department Tasks",
+    purpose: "Give every department a quick, mobile-friendly view of today's assigned manufacturing and order tasks.",
+    whoUsesIt: "RM, PM, Production, QC, QA, Dispatch, Sales, and Accounts staff.",
+    requiredInfo: ["Task status update", "Notes or blocker reason when reporting a problem"],
+    howToCreate: ["Tasks are automatically created when orders move through workflow stages."],
+    howToEdit: ["Tap Accept, Done, or Problem / Hold directly from your task card."],
+    statuses: [
+      { status: "NEW", meaning: "Assigned but not yet acknowledged." },
+      { status: "ACCEPTED", meaning: "Owner acknowledged responsibility." },
+      { status: "IN_PROGRESS", meaning: "Work is underway." },
+      { status: "BLOCKED", meaning: "Issue reported; manager alerted." },
+      { status: "DONE", meaning: "Completed." },
+    ],
+    nextStep: "Hand off completed tasks to the next workflow stage.",
+    receivingModule: "Live Tracking & Manufacturing Batches",
+  },
+  campaigns: {
+    title: "Campaigns",
+    purpose: "Manage email campaigns through Resend + Inngest and track real provider delivery events. WhatsApp stays click-to-send manually.",
+    whoUsesIt: "Sales team, marketing managers, and administrators.",
+    requiredInfo: ["Target list", "Email template", "Resend & Inngest keys configured in environment"],
+    howToCreate: ["Click + New Campaign, pick a target list and template, then schedule or send."],
+    howToEdit: ["Use Pause to stop unsent steps immediately; Resume restarts paused campaigns."],
+    statuses: [
+      { status: "draft", meaning: "Saved, not yet scheduled." },
+      { status: "sending", meaning: "Inngest is processing queued steps." },
+      { status: "paused", meaning: "Unsent steps stop before calling Resend." },
+      { status: "sent", meaning: "Provider accepted; delivery status comes only from real webhooks." },
+    ],
+    nextStep: "Review attributed leads and conversions in Reports.",
+    receivingModule: "Reports & Enquiries",
+  },
+  systemHealth: {
+    title: "System Health & Timezone",
+    purpose: "Verify live database connectivity, pending Prisma migrations, business timezone (default Asia/Kolkata), and environment readiness.",
+    whoUsesIt: "Administrators only.",
+    requiredInfo: ["Valid IANA timezone name (e.g. Asia/Kolkata)"],
+    howToCreate: ["Not applicable — diagnostics update live on load."],
+    howToEdit: ["Update Business Timezone and click Save."],
+    statuses: [
+      { status: "Connected", meaning: "PostgreSQL responded cleanly." },
+      { status: "Pending", meaning: "Unapplied Prisma migrations detected — review docs/DEPLOY_MIGRATIONS.md." },
+      { status: "Error", meaning: "Connection or query issue — inspect details before proceeding." },
+    ],
+    nextStep: "Confirm migrations are up to date before running ERP workflows.",
+    receivingModule: "Admin Configuration & Reports",
+  },
+};
+
+export const MAJOR_TAB_ROUTES = [
+  "/en/dashboard",
+  "/en/crm/enquiries",
+  "/en/crm/leads",
+  "/en/crm/customers",
+  "/en/crm/pipeline",
+  "/en/crm/quotations",
+  "/en/crm/orders",
+  "/en/crm/follow-ups",
+  "/en/crm/tasks",
+  "/en/erp/masters",
+  "/en/erp/formulations",
+  "/en/erp/inventory",
+  "/en/erp/planning",
+  "/en/erp/procurement",
+  "/en/erp/batches",
+  "/en/erp/quality",
+  "/en/erp/dispatch",
+  "/en/campaigns",
+  "/en/reports/operations",
+  "/en/admin/config",
+  "/en/admin/health",
+] as const;

@@ -1,0 +1,113 @@
+"use server";
+import { prismadb } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
+import sendEmail from "@/lib/sendmail";
+import { inngest } from "@/inngest/client";
+import { writeAuditLog } from "@/lib/audit-log";
+import {
+  requireAuthenticated,
+  assertCanWriteAccount,
+  AuthenticationError,
+  AuthorizationError,
+} from "@/lib/authz";
+
+export const createContact = async (data: {
+  assigned_to?: string;
+  assigned_account?: string;
+  birthday_day?: string;
+  birthday_month?: string;
+  birthday_year?: string;
+  description?: string;
+  email?: string;
+  personal_email?: string;
+  first_name?: string;
+  last_name: string;
+  office_phone?: string;
+  mobile_phone?: string;
+  website?: string;
+  status?: boolean;
+  social_twitter?: string;
+  social_facebook?: string;
+  social_linkedin?: string;
+  social_skype?: string;
+  social_instagram?: string;
+  social_youtube?: string;
+  social_tiktok?: string;
+  contact_type_id?: string;
+}) => {
+  const {
+    assigned_to,
+    assigned_account,
+    birthday_day,
+    birthday_month,
+    birthday_year,
+    contact_type_id,
+    ...rest
+  } = data;
+
+  let user;
+  try {
+    user = await requireAuthenticated();
+  } catch (e) {
+    if (e instanceof AuthenticationError) return { error: "Unauthorized" };
+    throw e;
+  }
+  try {
+    // Parent-write: linking the new contact to an account requires write on it.
+    if (assigned_account) await assertCanWriteAccount(user, assigned_account);
+  } catch (e) {
+    if (e instanceof AuthorizationError) return { error: "Forbidden" };
+    throw e;
+  }
+  const userId = user.id;
+
+  try {
+    const contact = await prismadb.crm_Contacts.create({
+      data: {
+        v: 0,
+        createdBy: userId,
+        updatedBy: userId,
+        accountsIDs: assigned_account || undefined,
+        assigned_to: assigned_to || undefined,
+        contact_type_id: contact_type_id || undefined,
+        birthday:
+          birthday_day && birthday_month && birthday_year
+            ? birthday_day + "/" + birthday_month + "/" + birthday_year
+            : null,
+        ...rest,
+      } as any,
+    });
+
+    if (assigned_to && assigned_to !== userId) {
+      try {
+        const notifyRecipient = await prismadb.users.findFirst({
+          where: { id: assigned_to },
+        });
+        if (notifyRecipient?.email && process.env.EMAIL_FROM) {
+          await sendEmail({
+            from: process.env.EMAIL_FROM,
+            to: notifyRecipient.email,
+            subject: `New contact ${data.first_name ?? ""} ${data.last_name} has been assigned to you.`,
+            text: `New contact ${data.first_name ?? ""} ${data.last_name} has been added and assigned to you. View details: ${process.env.NEXT_PUBLIC_APP_URL ?? ""}/en/crm/contacts/${contact.id}`,
+          });
+        }
+      } catch (mailErr) {
+        console.warn("[CREATE_CONTACT] Notification email failed", mailErr);
+      }
+    }
+
+    await writeAuditLog({
+      entityType: "contact",
+      entityId: contact.id,
+      action: "created",
+      changes: null,
+      userId: user.id,
+    });
+    void inngest.send({ name: "crm/contact.saved", data: { record_id: contact.id } });
+    revalidatePath("/[locale]/crm/contacts", "page");
+    return { data: contact };
+  } catch (error) {
+    console.log("[CREATE_CONTACT]", error);
+    return { error: "Failed to create contact" };
+  }
+};

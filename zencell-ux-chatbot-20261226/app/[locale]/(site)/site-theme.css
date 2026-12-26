@@ -1,0 +1,327 @@
+/* Scoped strictly to ZenCell public website (.site-theme).
+ * CRM, CMS, Admin, and Login screens do NOT import this file.
+ *
+ * Mobile-first design system (360px -> 768px -> 1440px):
+ * - 8px spacing scale (--space-1 .. --space-8)
+ * - Body text >= 16px
+ * - Interactive touch targets >= 44px
+ * - Motion: 150-500ms, transform & opacity only, respects prefers-reduced-motion
+ */
+
+.site-theme {
+  /* Brand tokens */
+  --zc-bg: #f5f9fa;
+  --zc-surface: #ffffff;
+  --zc-glass: rgba(255, 255, 255, 0.78);
+  --zc-glass-strong: rgba(255, 255, 255, 0.92);
+  --zc-ink: #0b1f3a;
+  --zc-ink-muted: #42546b;
+  --zc-teal: #12919e;
+  --zc-teal-text: #0d727d; /* 5.33:1 on #F5F9FA, 5.64:1 white-on-teal */
+  --zc-blue: #3b7fc4;
+  --zc-gold: #c9a968; /* decorative accent on light surfaces */
+  --zc-cta: #c94d12; /* 4.61:1 white-on-orange (WCAG AA pass) */
+  --zc-cta-hover: #a83e0c;
+  --zc-border: rgba(11, 31, 58, 0.09);
+  --zc-border-teal: rgba(18, 145, 158, 0.22);
+
+  /* 8px spacing scale */
+  --space-1: 0.5rem;  /* 8px */
+  --space-2: 1rem;    /* 16px */
+  --space-3: 1.5rem;  /* 24px */
+  --space-4: 2rem;    /* 32px */
+  --space-5: 2.5rem;  /* 40px */
+  --space-6: 3rem;    /* 48px */
+  --space-8: 4rem;    /* 64px */
+
+  /* Radii & elevation */
+  --zc-radius-card: 18px;
+  --zc-radius-tile: 20px;
+  --zc-shadow-soft: 0 10px 28px rgba(11, 31, 58, 0.055);
+  --zc-shadow-glass: 0 16px 40px rgba(13, 114, 125, 0.08);
+
+  /* Type scale (>= 16px body) */
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: var(--zc-bg);
+  color: var(--zc-ink);
+  overflow-x: clip;
+  font-family: var(--font-site-sans, var(--font-sans)), "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+.site-theme p,
+.site-theme li {
+  font-size: max(0.875rem, 1em);
+}
+
+.site-theme .section-pad {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .site-theme .section-pad {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}
+
+.site-theme h1,
+.site-theme h2,
+.site-theme h3,
+.site-theme .font-display {
+  font-family: var(--font-site-sans, var(--font-sans)), "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Subtle clinical laboratory grid pattern */
+.site-theme .lab-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(18, 145, 158, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 145, 158, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.site-theme .clinical-hero-wash {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(18, 145, 158, 0.14), transparent 36%),
+    radial-gradient(circle at 18% 18%, rgba(59, 127, 196, 0.1), transparent 34%),
+    radial-gradient(circle at 68% 78%, rgba(201, 169, 104, 0.09), transparent 30%),
+    linear-gradient(180deg, #eef6f8 0%, #f5f9fa 100%);
+}
+
+.site-theme .glass-card {
+  border-radius: var(--zc-radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: var(--zc-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--zc-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.site-theme .glass-card-strong {
+  border-radius: var(--zc-radius-card);
+  border: 1px solid var(--zc-border);
+  background: var(--zc-glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--zc-shadow-glass);
+}
+
+.site-theme .glass-nav {
+  border-bottom: 1px solid var(--zc-border);
+  background: rgba(245, 249, 250, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.site-theme .site-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--zc-teal-text);
+}
+
+.site-theme .site-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--zc-teal), var(--zc-gold));
+}
+
+.site-theme .site-heading {
+  color: var(--zc-ink);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+
+.site-theme .site-lead {
+  color: var(--zc-ink-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* Unified 44px+ accessible button scale */
+.site-theme .site-btn-primary,
+.site-theme .site-btn-teal,
+.site-theme .site-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.625rem 1.35rem;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.site-theme .site-btn-primary {
+  background-color: var(--zc-cta);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(201, 77, 18, 0.2);
+}
+
+.site-theme .site-btn-primary:hover {
+  background-color: var(--zc-cta-hover);
+  transform: translateY(-1px);
+}
+
+.site-theme .site-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.site-theme .site-btn-teal {
+  background-color: var(--zc-teal-text);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(13, 114, 125, 0.2);
+}
+
+.site-theme .site-btn-teal:hover {
+  background-color: #095861;
+  transform: translateY(-1px);
+}
+
+.site-theme .site-btn-teal:active {
+  transform: scale(0.98);
+}
+
+.site-theme .site-btn-secondary {
+  border: 1px solid var(--zc-border-teal);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--zc-ink);
+}
+
+.site-theme .site-btn-secondary:hover {
+  background: #ffffff;
+  border-color: var(--zc-teal);
+  transform: translateY(-1px);
+}
+
+.site-theme .site-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Shared public utility overrides inside .site-theme */
+.site-theme .bg-background {
+  background-color: var(--zc-bg);
+}
+
+.site-theme .surface-card {
+  border-radius: var(--zc-radius-card);
+  border: 1px solid var(--zc-border);
+  background: var(--zc-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--zc-shadow-soft);
+}
+
+.site-theme .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--zc-teal-text);
+}
+
+.site-theme .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--zc-teal), var(--zc-gold));
+}
+
+.site-theme .display-heading {
+  color: var(--zc-ink);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.site-theme .lead-copy {
+  color: var(--zc-ink-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.site-theme .btn-primary {
+  min-height: 44px;
+  background-color: var(--zc-cta);
+  border-radius: 999px;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(201, 77, 18, 0.2);
+}
+
+.site-theme .btn-primary:hover {
+  background-color: var(--zc-cta-hover);
+}
+
+.site-theme .btn-secondary {
+  min-height: 44px;
+  border-radius: 999px;
+  border-color: var(--zc-border-teal);
+  color: var(--zc-ink);
+}
+
+/* Signature ambient hero motion (transform + opacity only) */
+@keyframes zc-capsule-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes zc-pellet-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, -10px, 0);
+  }
+}
+
+.site-theme .zc-float {
+  animation: zc-capsule-float 6.5s ease-in-out infinite;
+}
+
+.site-theme .zc-drift-slow {
+  animation: zc-pellet-drift 9s ease-in-out infinite;
+}
+
+.site-theme .zc-drift-slower {
+  animation: zc-pellet-drift 12s ease-in-out infinite reverse;
+}
+
+.site-theme .safe-bottom-pad {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-theme .zc-float,
+  .site-theme .zc-drift-slow,
+  .site-theme .zc-drift-slower {
+    animation: none !important;
+  }
+  .site-theme .site-btn-primary:hover,
+  .site-theme .site-btn-primary:active,
+  .site-theme .site-btn-teal:hover,
+  .site-theme .site-btn-teal:active,
+  .site-theme .site-btn-secondary:hover,
+  .site-theme .site-btn-secondary:active {
+    transform: none !important;
+  }
+}
